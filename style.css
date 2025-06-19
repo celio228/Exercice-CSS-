@@ -1,0 +1,178 @@
+button{
+    border-radius: 20px;
+    padding: 10px;
+}
+
+button:hover{
+        background-color: blue;
+        color: white;
+    }
+
+.square{
+    height: 100px;
+    width: 100px;
+    background-color: brown;
+    position: relative;
+    animation: bouger 2s infinite alternate;
+
+}    
+
+.rotating{
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    max-width: 150px;
+    animation: rotating 5s linear infinite;
+    padding-left:200px;
+    padding-right: 200px;
+    
+    img{
+    width: 300px;
+    }
+    
+}
+
+.fondu{
+    font-weight: 100;
+    opacity: 0;
+    animation: fondu 2s ease-in forwards;
+}
+
+.btn{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.2s ease;
+}
+
+.btn:active{
+         transform: scale(1.2);
+    }
+
+.circle{
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    border: 5px solid transparent;
+    border-top: 5px solid black
+}
+.container {
+      position: relative;
+      width: 300px;
+      height: 200px;
+      overflow: hidden;
+      border: 2px solid #333;
+      background: blue;
+    
+    }
+
+.text{
+    color: white;
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    font-size: 20px;
+    animation: scrollText 5s linear infinite;
+    }
+
+.zoom{
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    max-width: 150px;
+    padding-left:200px;
+    padding-right: 200px;
+    transition: transform 0.2s ease;
+    
+
+    img{
+    width: 300px;
+    }
+}
+.zoom:hover{
+     transform: scale(1.2);
+}
+
+.clignote{
+    font-weight: 100;
+    opacity: 0;
+    animation: fondu 1s ease-in infinite;
+}
+
+
+.element {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    background-color: yellow;
+    left: -50px;
+    animation: slide 5s ease-in-out forwards;
+}
+
+
+
+
+
+@keyframes bouger {
+    from {
+        transform: translatex(0);
+    }
+
+    to {
+        transform: translatex(550px);
+    }
+}
+
+@keyframes rotating {
+    from {
+        rotate: 0deg;
+    }
+
+    to {
+        rotate: 360deg;
+    }
+}
+
+@keyframes fondu{
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes scrollText {
+      0% {
+        transform: translateY(100%);
+      }
+      100% {
+        transform: translateY(-100%);
+      }
+    }
+
+@keyframes slide {
+  0% {
+    left: -50px;
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
