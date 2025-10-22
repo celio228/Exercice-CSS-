@@ -1,0 +1,134 @@
+{
+  "info": {
+    "name": "Election Candidates API",
+    "description": "Collection POSTMAN pour tester l'API de gestion des candidats à l'élection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Candidats",
+      "item": [
+        {
+          "name": "Liste tous les candidats",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/candidates",
+              "host": ["{{baseUrl}}"],
+              "path": ["candidates"]
+            },
+            "description": "Récupère la liste de tous les candidats"
+          }
+        },
+        {
+          "name": "Récupérer un candidat par ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/candidates/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["candidates", "1"]
+            },
+            "description": "Récupère les détails d'un candidat spécifique"
+          }
+        },
+        {
+          "name": "Créer un nouveau candidat",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Martin\",\n  \"prenom\": \"Sophie\",\n  \"nationalite\": \"Française\",\n  \"age\": 42,\n  \"poids\": 65,\n  \"taille\": 170,\n  \"description_courte\": \"Candidate engagée avec 15 ans d'expérience dans la fonction publique\",\n  \"description_complete\": \"Sophie Martin est une candidate passionnée par le service public. Diplômée de Sciences Po, elle a consacré les 15 dernières années à améliorer les conditions de vie des citoyens à travers diverses initiatives locales et nationales. Son programme se concentre sur l'éducation, la santé et le développement durable.\",\n  \"photo_profil\": \"https://randomuser.me/api/portraits/women/44.jpg\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/candidates",
+              "host": ["{{baseUrl}}"],
+              "path": ["candidates"]
+            },
+            "description": "Crée un nouveau candidat"
+          }
+        },
+        {
+          "name": "Mettre à jour un candidat",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"age\": 43,\n  \"description_courte\": \"Candidate engagée avec 16 ans d'expérience dans la fonction publique\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/candidates/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["candidates", "1"]
+            },
+            "description": "Met à jour les informations d'un candidat existant"
+          }
+        },
+        {
+          "name": "Supprimer un candidat",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/candidates/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["candidates", "1"]
+            },
+            "description": "Supprime un candidat de la base de données"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000/api",
+      "type": "string"
+    }
+  ]
+}
