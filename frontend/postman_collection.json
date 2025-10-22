@@ -1,0 +1,61 @@
+{
+  "info": {
+    "name": "Election Candidates API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "List candidates",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/candidates",
+          "host": ["{{baseUrl}}"],
+          "path": ["candidates"]
+        }
+      }
+    },
+    {
+      "name": "Create candidate",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Accept", "value": "application/json"}],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {"key": "first_name", "value": "John"},
+            {"key": "last_name", "value": "Doe"},
+            {"key": "nationality", "value": "FR"},
+            {"key": "age", "value": "40"},
+            {"key": "weight_kg", "value": "80"},
+            {"key": "height_cm", "value": "180"},
+            {"key": "short_bio", "value": "Short"},
+            {"key": "full_bio", "value": "Long bio here"},
+            {"key": "profile_image", "type": "file", "src": []}
+          ]
+        },
+        "url": {"raw": "{{baseUrl}}/candidates", "host": ["{{baseUrl}}"], "path": ["candidates"]}
+      }
+    },
+    {
+      "name": "Get candidate",
+      "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/candidates/{{id}}", "host": ["{{baseUrl}}"], "path": ["candidates", "{{id}}"]}}
+    },
+    {
+      "name": "Update candidate",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Accept", "value": "application/json"}],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {"key": "_method", "value": "PUT"},
+            {"key": "first_name", "value": "John"}
+          ]
+        },
+        "url": {"raw": "{{baseUrl}}/candidates/{{id}}", "host": ["{{baseUrl}}"], "path": ["candidates", "{{id}}"]}
+      }
+    },
+    {"name": "Delete candidate", "request": {"method": "DELETE", "url": {"raw": "{{baseUrl}}/candidates/{{id}}", "host": ["{{baseUrl}}"], "path": ["candidates", "{{id}}"]}}}
+  ]
+}
