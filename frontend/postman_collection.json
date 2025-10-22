@@ -1,0 +1,99 @@
+{
+  "info": {
+    "name": "Candidates API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "CRUD for election candidates"
+  },
+  "item": [
+    {
+      "name": "List Candidates",
+      "request": {
+        "method": "GET",
+        "header": [
+          {"key": "Accept", "value": "application/json"}
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/candidates",
+          "host": ["{{base_url}}"],
+          "path": ["api", "candidates"]
+        }
+      }
+    },
+    {
+      "name": "Create Candidate",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Accept", "value": "application/json"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"nationality\": \"FR\",\n  \"age\": 42,\n  \"weightKg\": 78,\n  \"heightCm\": 178,\n  \"shortDescription\": \"Candidat expérimenté\",\n  \"fullDescription\": \"Longue description...\",\n  \"avatarUrl\": \"https://placehold.co/160x160\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/candidates",
+          "host": ["{{base_url}}"],
+          "path": ["api", "candidates"]
+        }
+      }
+    },
+    {
+      "name": "Get Candidate",
+      "request": {
+        "method": "GET",
+        "header": [
+          {"key": "Accept", "value": "application/json"}
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/candidates/{{id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "candidates", "{{id}}"]
+        }
+      }
+    },
+    {
+      "name": "Update Candidate",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Accept", "value": "application/json"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"shortDescription\": \"Mise à jour\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/candidates/{{id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "candidates", "{{id}}"]
+        }
+      }
+    },
+    {
+      "name": "Delete Candidate",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {"key": "Accept", "value": "application/json"}
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/candidates/{{id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "candidates", "{{id}}"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "id",
+      "value": "1"
+    }
+  ]
+}
