@@ -1,0 +1,151 @@
+{
+  "info": {
+    "name": "Election Candidates API",
+    "description": "Collection Postman pour tester l'API de gestion des candidats d'élection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Candidates",
+      "item": [
+        {
+          "name": "Get All Candidates",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/candidates",
+              "host": ["{{base_url}}"],
+              "path": ["api", "candidates"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Candidate by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/candidates/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "candidates", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Candidate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Dupont\",\n  \"prenom\": \"Jean\",\n  \"nationalite\": \"Française\",\n  \"age\": 45,\n  \"poids\": 75,\n  \"taille\": 180,\n  \"descriptionRapide\": \"Ancien maire expérimenté avec 15 ans d'expérience en politique locale.\",\n  \"descriptionComplete\": \"Jean Dupont est un homme politique expérimenté qui a servi comme maire de sa ville natale pendant 15 ans. Diplômé en droit public, il a toujours défendu les valeurs de transparence et de proximité avec les citoyens.\",\n  \"photoProfil\": \"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/candidates",
+              "host": ["{{base_url}}"],
+              "path": ["api", "candidates"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Candidate",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Dupont\",\n  \"prenom\": \"Jean-Pierre\",\n  \"nationalite\": \"Française\",\n  \"age\": 46,\n  \"poids\": 76,\n  \"taille\": 180,\n  \"descriptionRapide\": \"Ancien maire expérimenté avec 16 ans d'expérience en politique locale.\",\n  \"descriptionComplete\": \"Jean-Pierre Dupont est un homme politique expérimenté qui a servi comme maire de sa ville natale pendant 16 ans. Diplômé en droit public, il a toujours défendu les valeurs de transparence et de proximité avec les citoyens.\",\n  \"photoProfil\": \"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/candidates/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "candidates", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Candidate",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/candidates/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "candidates", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Candidates",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/candidates/search?q=Dupont",
+              "host": ["{{base_url}}"],
+              "path": ["api", "candidates", "search"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "Dupont"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "description": "URL de base de l'API Laravel"
+    }
+  ]
+}
